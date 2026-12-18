@@ -1,6 +1,6 @@
 # Enterprise-Active-Directory-Attack-Path-Research-Platform
 
-![alt text](image.png)
+![alt text](<Flow Diagram.png>)
 
 Research-driven platform for Active Directory reconnaissance, identity relationship analysis, attack-path discovery, and evidence-based risk prioritization.
 
@@ -38,10 +38,6 @@ The project will be developed and tested in an isolated, authorized Active Direc
 ## Development Status
 
 **Status:** Planning and foundation stage
-
-## Project Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for the development milestones and learning plan.
 
 # Development Roadmap
 
