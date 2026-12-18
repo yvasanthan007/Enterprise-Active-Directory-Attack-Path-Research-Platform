@@ -37,6 +37,9 @@ The project will be developed and tested in an isolated, authorized Active Direc
 
 **Status:** Planning and foundation stage
 
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/dcd71719-7610-40eb-9493-7cd82e82f293" />
+
+
 # Development Roadmap
 
 ## Milestone 1 — Active Directory Foundations
