@@ -40,7 +40,7 @@ The project will be developed and tested in an isolated, authorized Active Direc
 
 # Development Roadmap
 
-<img width="1011" height="756" alt="Flow Diagram" src="https://github.com/user-attachments/assets/90c1e7f0-aa18-4a0b-a249-5a38b5229bed" />
+<img width="1480" height="2326" alt="image" src="https://github.com/user-attachments/assets/88dbcdb0-7146-4768-b028-35f9717de0b2" />
 
 
 ## Milestone 1 — Active Directory Foundations
