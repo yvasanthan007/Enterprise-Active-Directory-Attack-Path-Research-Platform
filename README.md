@@ -1,7 +1,5 @@
 # Enterprise-Active-Directory-Attack-Path-Research-Platform
 
-<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/9c26db3d-2cac-4e0d-bd04-f86db51fb425" />
-
 Research-driven platform for Active Directory reconnaissance, identity relationship analysis, attack-path discovery, and evidence-based risk prioritization.
 
 ## Overview
