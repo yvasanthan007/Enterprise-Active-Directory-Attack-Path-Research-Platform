@@ -1,6 +1,8 @@
 
 # Day 1 - Enterprise Active Directory Architecture
 
+"Great systems aren't built in a single sprint—they are forged one working module, one fixed bug, and one clean commit at a time."
+
 ## 1. Project Lab Environment
 
 Organization: ABC Technologies
