@@ -1,0 +1,36 @@
+
+{
+  "organization": "ABC Technologies",
+  "domain": "abc.local",
+  "forest": "abc.local",
+  "domain_controller": "DC01",
+  "organizational_units": [
+    "IT",
+    "HR",
+    "Finance",
+    "Management"
+  ],
+  "users": [
+    {
+      "username": "admin01",
+      "department": "IT",
+      "group": "IT_Admins"
+    },
+    {
+      "username": "employee01",
+      "department": "HR",
+      "group": "HR_Staff"
+    },
+    {
+      "username": "employee02",
+      "department": "Finance",
+      "group": "Finance_Staff"
+    }
+  ],
+  "groups": [
+    "IT_Admins",
+    "HR_Staff",
+    "Finance_Staff",
+    "Domain_Users"
+  ]
+}
