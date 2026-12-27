@@ -8,7 +8,8 @@
     "IT",
     "HR",
     "Finance",
-    "Management"
+    "Management",
+    "Domain Controllers"
   ],
   "users": [
     {
@@ -52,6 +53,11 @@
       "name": "HR-PC-01",
       "operating_system": "Windows 11",
       "ou": "HR"
+    },
+    {
+      "name": "DC01",
+      "role": "Domain Controller",
+      "ou": "Domain Controllers"
     }
   ]
 
