@@ -27,10 +27,32 @@
       "group": "Finance_Staff"
     }
   ],
+  
   "groups": [
-    "IT_Admins",
-    "HR_Staff",
-    "Finance_Staff",
-    "Domain_Users"
+    {
+      "name": "IT_Admins",
+      "members": ["admin01"]
+    },
+    {
+      "name": "HR_Staff",
+      "members": ["employee01"]
+    },
+    {
+      "name": "Finance_Staff",
+      "members": ["employee02"]
+    }
+  ],
+  "computers": [
+    {
+      "name": "IT-PC-01",
+      "operating_system": "Windows 11",
+      "ou": "IT"
+    },
+    {
+      "name": "HR-PC-01",
+      "operating_system": "Windows 11",
+      "ou": "HR"
+    }
   ]
+
 }
