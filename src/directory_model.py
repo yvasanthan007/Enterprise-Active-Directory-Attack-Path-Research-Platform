@@ -95,6 +95,27 @@ for computer in directory["computers"]:
             f"Computer {computer['name']} references unknown OU {computer['ou']}"
         )
 
+# Validate permission references
+
+existing_objects = (
+    existing_users
+    | existing_groups
+    | existing_ous
+    | {computer["name"] for computer in directory["computers"]}
+)
+
+for entry in directory["permissions"]:
+
+    if entry["principal"] not in existing_objects:
+        issues.append(
+            f"Unknown permission principal: {entry['principal']}"
+        )
+
+    if entry["target"] not in existing_objects:
+        issues.append(
+            f"Unknown permission target: {entry['target']}"
+        )
+
 # Display validation results
 if issues:
     print("\nIssues Found:")
@@ -103,3 +124,46 @@ if issues:
         print("-", issue)
 else:
     print("All identity relationships are valid.")
+
+# Directory Permissions
+
+print("\nDirectory Permissions:")
+
+for entry in directory["permissions"]:
+    print(
+        entry["principal"],
+        "->",
+        entry["target"],
+        "|",
+        entry["permission"]
+    )
+
+# Privileged Permission Detection
+
+print("\nPrivileged Permission Detection:")
+
+privileged_permissions = {
+    "GenericAll",
+    "GenericWrite",
+    "WriteMembers",
+    "WriteDACL",
+    "WriteOwner"
+}
+
+privileged_count = 0
+
+for entry in directory["permissions"]:
+    if entry["permission"] in privileged_permissions:
+        privileged_count += 1
+
+        print(
+            "[PRIVILEGED]",
+            entry["principal"],
+            "->",
+            entry["target"],
+            "|",
+            entry["permission"]
+        )
+
+print("\nTotal Permissions:", len(directory["permissions"]))
+print("Privileged Permissions:", privileged_count)

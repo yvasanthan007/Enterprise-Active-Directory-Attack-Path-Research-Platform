@@ -59,6 +59,29 @@
       "role": "Domain Controller",
       "ou": "Domain Controllers"
     }
-  ]
+  ],
+
+  "permissions": [
+  {
+    "principal": "admin01",
+    "target": "IT_Admins",
+    "permission": "GenericAll"
+  },
+  {
+    "principal": "admin01",
+    "target": "HR_Staff",
+    "permission": "WriteMembers"
+  },
+  {
+    "principal": "employee01",
+    "target": "HR-PC-01",
+    "permission": "Read"
+  },
+  {
+    "principal": "employee02",
+    "target": "Finance_Staff",
+    "permission": "Read"
+  }
+]
 
 }
