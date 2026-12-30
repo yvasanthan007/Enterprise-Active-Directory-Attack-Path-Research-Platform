@@ -1,0 +1,17 @@
+[
+    {
+        "source": "CN=admin01,OU=IT,DC=abc,DC=local",
+        "relationship": "MemberOf",
+        "target": "CN=IT_Admins,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=employee01,OU=HR,DC=abc,DC=local",
+        "relationship": "MemberOf",
+        "target": "CN=HR_Staff,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=employee02,OU=Finance,DC=abc,DC=local",
+        "relationship": "MemberOf",
+        "target": "CN=Finance_Staff,DC=abc,DC=local"
+    }
+]

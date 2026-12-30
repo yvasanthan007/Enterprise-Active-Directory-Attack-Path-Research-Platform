@@ -59,7 +59,9 @@ def create_mock_directory(data):
         attributes = {
             "objectClass": ["top", "person"],
             "cn": username,
-            "sn": username
+            "sn": username,
+            "sAMAccountName": username,
+            "department": department
         }
 
         if username == "admin01":
@@ -70,13 +72,31 @@ def create_mock_directory(data):
             attributes
         )
 
+        user_dns = {
+        user["username"]: (
+            f"CN={escape_rdn(user['username'])},"
+            f"OU={escape_rdn(user['department'])},{base_dn}"
+        )
+        for user in data["users"]
+    }
+
     for group in data["groups"]:
+        member_dns = [
+            user_dns[member]
+            for member in group["members"]
+        ]
+
+        attributes = {
+            "objectClass": ["top", "group"],
+            "cn": group["name"]
+        }
+
+        if member_dns:
+            attributes["member"] = member_dns
+
         connection.strategy.add_entry(
             f"CN={escape_rdn(group['name'])},{base_dn}",
-            {
-                "objectClass": ["top", "group"],
-                "cn": group["name"]
-            }
+            attributes
         )
 
     for computer in data["computers"]:
@@ -119,6 +139,85 @@ def search_objects(
 
     print(f"Total {label}: {len(names)}")
 
+def enumerate_users(connection, base_dn):
+    search_filter = "(&(objectClass=person)(!(objectClass=computer)))"
+
+    connection.search(
+        search_base=base_dn,
+        search_filter=search_filter,
+        search_scope=SUBTREE,
+        attributes=[
+            "cn",
+            "sAMAccountName",
+            "department"
+        ]
+    )
+
+    print("\nDetailed User Information:")
+
+    for entry in sorted(connection.entries, key=lambda entry: str(entry.cn)):
+        print("Username:", entry.sAMAccountName)
+        print("Department:", entry.department)
+        print("Distinguished Name:", entry.entry_dn)
+        print("-" * 50)
+
+def enumerate_group_memberships(connection, base_dn):
+    connection.search(
+        search_base=base_dn,
+        search_filter="(objectClass=group)",
+        search_scope=SUBTREE,
+        attributes=["cn", "member"]
+    )
+
+    print("\nLDAP Group Memberships:")
+
+    for entry in sorted(connection.entries, key=lambda entry: str(entry.cn)):
+        print("Group:", entry.cn)
+
+        members = sorted(str(member) for member in entry.member)
+
+        if members:
+            for member in members:
+                print("Member:", member)
+        else:
+            print("Member: None")
+
+        print("-" * 50)
+
+def extract_group_relationships(connection, base_dn):
+    connection.search(
+        search_base=base_dn,
+        search_filter="(objectClass=group)",
+        search_scope=SUBTREE,
+        attributes=["cn", "member"]
+    )
+
+    relationships = []
+
+    for entry in connection.entries:
+        for member in entry.member:
+            relationships.append({
+                "source": str(member),
+                "relationship": "MemberOf",
+                "target": entry.entry_dn
+            })
+
+    return sorted(
+        relationships,
+        key=lambda item: (item["source"], item["target"])
+    )
+
+def export_relationships(relationships):
+    output_dir = Path(__file__).resolve().parent.parent / "output"
+    output_dir.mkdir(exist_ok=True)
+
+    output_file = output_dir / "ldap_relationships.json"
+
+    with open(output_file, "w", encoding="utf-8") as file:
+        json.dump(relationships, file, indent=4)
+
+    print("\nRelationships exported to:")
+    print(output_file)
 
 def main():
     data = load_directory()
@@ -133,6 +232,10 @@ def main():
         search_objects(connection, base_dn, "person", "Users", exclude_computers=True)
         search_objects(connection, base_dn, "group", "Groups")
         search_objects(connection, base_dn, "computer", "Computers")
+        enumerate_users(connection, base_dn)
+        enumerate_group_memberships(connection, base_dn)
+        relationships = extract_group_relationships(connection, base_dn)
+        export_relationships(relationships)
     else:
         print("LDAP connection failed")
         print(connection.result)
