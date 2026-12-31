@@ -6,7 +6,8 @@ from ldap3 import (
     Connection,
     MOCK_SYNC,
     OFFLINE_AD_2012_R2,
-    SUBTREE
+    SUBTREE,
+    LEVEL
 )
 from ldap3.utils.dn import escape_rdn
 
@@ -219,6 +220,64 @@ def export_relationships(relationships):
     print("\nRelationships exported to:")
     print(output_file)
 
+def enumerate_organizational_units(connection, base_dn):
+    connection.search(
+        search_base=base_dn,
+        search_filter="(objectClass=organizationalUnit)",
+        search_scope=SUBTREE,
+        attributes=["ou"]
+    )
+
+    print("\nLDAP Organizational Units:")
+
+    entries = sorted(
+        connection.entries,
+        key=lambda entry: str(entry.ou)
+    )
+
+    for entry in entries:
+        print("OU Name:", entry.ou)
+        print("Distinguished Name:", entry.entry_dn)
+        print("-" * 50)
+
+    print(f"Total Organizational Units: {len(entries)}")
+
+def extract_ou_relationships(connection, base_dn):
+    connection.search(
+        search_base=base_dn,
+        search_filter="(objectClass=organizationalUnit)",
+        search_scope=SUBTREE,
+        attributes=["ou"]
+    )
+
+    ou_dns = [entry.entry_dn for entry in connection.entries]
+    relationships = []
+
+    object_filter = (
+        "(&(|(objectClass=person)(objectClass=computer))"
+        "(!(objectClass=group)))"
+    )
+
+    for ou_dn in ou_dns:
+        connection.search(
+            search_base=ou_dn,
+            search_filter=object_filter,
+            search_scope=LEVEL,
+            attributes=["cn"]
+        )
+
+        for entry in connection.entries:
+            relationships.append({
+                "source": entry.entry_dn,
+                "relationship": "ContainedIn",
+                "target": ou_dn
+            })
+
+    return sorted(
+        relationships,
+        key=lambda item: (item["source"], item["target"])
+    )
+
 def main():
     data = load_directory()
     connection, base_dn = create_mock_directory(data)
@@ -234,8 +293,23 @@ def main():
         search_objects(connection, base_dn, "computer", "Computers")
         enumerate_users(connection, base_dn)
         enumerate_group_memberships(connection, base_dn)
-        relationships = extract_group_relationships(connection, base_dn)
+        enumerate_organizational_units(connection, base_dn)
+
+        membership_relationships = extract_group_relationships(
+            connection, base_dn
+        )
+
+        ou_relationships = extract_ou_relationships(
+        connection, base_dn
+        )
+
+        relationships = membership_relationships + ou_relationships
+
         export_relationships(relationships)
+
+        print("Membership relationships:", len(membership_relationships))
+        print("OU containment relationships:", len(ou_relationships))
+        print("Total relationships:", len(relationships))
     else:
         print("LDAP connection failed")
         print(connection.result)

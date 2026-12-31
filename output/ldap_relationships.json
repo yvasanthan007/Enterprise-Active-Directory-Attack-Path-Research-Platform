@@ -13,5 +13,35 @@
         "source": "CN=employee02,OU=Finance,DC=abc,DC=local",
         "relationship": "MemberOf",
         "target": "CN=Finance_Staff,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=DC01,OU=Domain Controllers,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=Domain Controllers,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=HR-PC-01,OU=HR,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=HR,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=IT-PC-01,OU=IT,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=IT,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=admin01,OU=IT,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=IT,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=employee01,OU=HR,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=HR,DC=abc,DC=local"
+    },
+    {
+        "source": "CN=employee02,OU=Finance,DC=abc,DC=local",
+        "relationship": "ContainedIn",
+        "target": "OU=Finance,DC=abc,DC=local"
     }
 ]
